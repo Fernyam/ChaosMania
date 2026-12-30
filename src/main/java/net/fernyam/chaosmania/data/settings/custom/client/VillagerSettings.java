@@ -1,11 +1,11 @@
-package net.fernyam.chaosmania.data.settings.custom;
+package net.fernyam.chaosmania.data.settings.custom.client;
 
-import net.fernyam.chaosmania.data.settings.BaseSettings;
+import net.fernyam.chaosmania.data.settings.base.BaseClientSettings;
 
 import java.util.ArrayList;
 import java.util.List;
 
-public class VillagerSettings extends BaseSettings {
+public class VillagerSettings extends BaseClientSettings {
     public static class VillagerEntry {
         private String idProfession;
         private boolean canTrade = true;

@@ -1,6 +1,6 @@
-package net.fernyam.chaosmania.data.settings;
+package net.fernyam.chaosmania.data.settings.base;
 
-public abstract class BaseSettings {
+public abstract class BaseClientSettings {
     public enum ListType {
         BLACK_LIST,
         WHITE_LIST

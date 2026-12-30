@@ -1,6 +1,6 @@
 package net.fernyam.chaosmania.gui.custom.screen;
 
-import net.fernyam.chaosmania.data.settings.SettingsManager;
+import net.fernyam.chaosmania.data.settings.ClientSettingsManager;
 import net.fernyam.chaosmania.gui.custom.base.BaseSelectionScreen;
 import net.fernyam.chaosmania.gui.custom.MainSettingScreen;
 import net.fernyam.chaosmania.gui.PlayerInfoData;
@@ -57,31 +57,31 @@ public class AllVillagerScreen extends BaseSelectionScreen<VillagerProfession> {
 
     @Override
     protected void addElementToPlayer(VillagerProfession profession) {
-        var settings = SettingsManager.getVillagerSettings(player.getUuid());
+        var settings = ClientSettingsManager.getVillagerSettings(player.getUuid());
         if (settings != null) {
             String id = getElementId(profession);
             if (!settings.isProfessionExists(id)) {
                 settings.addProfession(id);
-                SettingsManager.saveVillagerSettings(player.getUuid());
+                ClientSettingsManager.saveVillagerSettings(player.getUuid());
             }
         }
     }
 
     @Override
     protected void removeElementFromPlayer(VillagerProfession profession) {
-        var settings = SettingsManager.getVillagerSettings(player.getUuid());
+        var settings = ClientSettingsManager.getVillagerSettings(player.getUuid());
         if (settings != null) {
             String id = getElementId(profession);
             if (settings.isProfessionExists(id)) {
                 settings.removeProfession(id);
-                SettingsManager.saveVillagerSettings(player.getUuid());
+                ClientSettingsManager.saveVillagerSettings(player.getUuid());
             }
         }
     }
 
     @Override
     protected boolean isElementInPlayerSettings(VillagerProfession profession) {
-        var settings = SettingsManager.getVillagerSettings(player.getUuid());
+        var settings = ClientSettingsManager.getVillagerSettings(player.getUuid());
         return settings != null && settings.isProfessionExists(getElementId(profession));
     }
 

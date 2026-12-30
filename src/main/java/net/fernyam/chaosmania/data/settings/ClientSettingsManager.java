@@ -4,7 +4,11 @@ import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.google.gson.reflect.TypeToken;
 import net.fernyam.chaosmania.ChaosManiaMod;
-import net.fernyam.chaosmania.data.settings.custom.*;
+import net.fernyam.chaosmania.data.settings.base.BaseClientSettings;
+import net.fernyam.chaosmania.data.settings.base.BaseSettingManager;
+import net.fernyam.chaosmania.data.settings.custom.client.*;
+import net.fernyam.chaosmania.data.settings.custom.server.TagSettings;
+import net.minecraft.core.DefaultedRegistry;
 import net.neoforged.fml.loading.FMLPaths;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -17,16 +21,15 @@ import java.nio.file.Path;
 import java.util.*;
 import java.util.concurrent.locks.ReentrantReadWriteLock;
 
-public class SettingsManager {
+public class ClientSettingsManager extends BaseSettingManager {
+
     public static final String ALL_PLAYER_UUID = "00000000-0000-0000-0000-000000000000";
     public static final String ALL_PLAYER_NAME = "§6§l[ВСЕМ]";
 
-    private static final Logger LOGGER = LogManager.getLogger(ChaosManiaMod.MOD_ID);
-    private static final Path CONFIG_DIR = FMLPaths.GAMEDIR.get().resolve(
-            String.format("config/%s/", ChaosManiaMod.MOD_ID)
-    );
 
-    private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
+    private static final Path CONFIG_CLIENT_DIR = FMLPaths.GAMEDIR.get().resolve(
+            String.format("config/%s/client", ChaosManiaMod.MOD_ID)
+    );
 
     // Кэши
     private static final Map<String, BlockSettings> blockCache = new HashMap<>();
@@ -36,18 +39,17 @@ public class SettingsManager {
     private static final Map<String, MobSettings> mobCache = new HashMap<>();
     private static final Map<String, ModSettings> modCache = new HashMap<>();
 
-    private static final Path BLOCKS_PATH = CONFIG_DIR.resolve("blocks.json");
-    private static final Path ITEMS_PATH = CONFIG_DIR.resolve("items.json");
-    private static final Path SEEDS_PATH = CONFIG_DIR.resolve("seeds.json");
-    private static final Path VILLAGERS_PATH = CONFIG_DIR.resolve("villagers.json");
-    private static final Path MOBS_PATH = CONFIG_DIR.resolve("mob.json");
-    private static final Path MODS_PATH = CONFIG_DIR.resolve("mods.json");
+    private static final Path BLOCKS_PATH = CONFIG_CLIENT_DIR.resolve("blocks.json");
+    private static final Path ITEMS_PATH = CONFIG_CLIENT_DIR.resolve("items.json");
+    private static final Path SEEDS_PATH = CONFIG_CLIENT_DIR.resolve("seeds.json");
+    private static final Path VILLAGERS_PATH = CONFIG_CLIENT_DIR.resolve("villagers.json");
+    private static final Path MOBS_PATH = CONFIG_CLIENT_DIR.resolve("mob.json");
+    private static final Path MODS_PATH = CONFIG_CLIENT_DIR.resolve("mods.json");
 
     private static boolean cacheLoaded = false;
     private static final ReentrantReadWriteLock lock = new ReentrantReadWriteLock();
 
     // ==================== Загрузка и сохранение ====================
-
     public static void loadCache() {
         lock.writeLock().lock();
         try {
@@ -60,7 +62,7 @@ public class SettingsManager {
             mobCache.clear();
             modCache.clear();
 
-            if (!Files.exists(CONFIG_DIR)) {
+            if (!Files.exists(CONFIG_CLIENT_DIR)) {
                 createDefaultConfig();
             }
 
@@ -85,7 +87,7 @@ public class SettingsManager {
         }
     }
 
-    private static <T extends BaseSettings> void loadSettings(Path file, Map<String, T> cache, Type type) {
+    private static <T extends BaseClientSettings> void loadSettings(Path file, Map<String, T> cache, Type type) {
         if (!Files.exists(file)) return;
 
         try {
@@ -102,10 +104,10 @@ public class SettingsManager {
         }
     }
 
-    private static <T extends BaseSettings> void saveSettings(Path file, Map<String, T> cache) {
+    private static <T extends BaseClientSettings> void saveSettings(Path file, Map<String, T> cache) {
         try {
-            if (Files.notExists(CONFIG_DIR)) {
-                Files.createDirectories(CONFIG_DIR);
+            if (Files.notExists(CONFIG_CLIENT_DIR)) {
+                Files.createDirectories(CONFIG_CLIENT_DIR);
             }
 
             List<T> list = new ArrayList<>(cache.values());
@@ -140,14 +142,14 @@ public class SettingsManager {
 
     public static void createDefaultConfig() {
         try {
-            if (Files.notExists(CONFIG_DIR)) {
-                Files.createDirectories(CONFIG_DIR);
+            if (Files.notExists(CONFIG_CLIENT_DIR)) {
+                Files.createDirectories(CONFIG_CLIENT_DIR);
             }
 
             ensureGlobalSettings();
             saveAllSettings();
 
-            LOGGER.info("Created default config at: {}", CONFIG_DIR);
+            LOGGER.info("Created default config at: {}", CONFIG_CLIENT_DIR);
         } catch (IOException e) {
             LOGGER.error("Failed to create default config!", e);
         }

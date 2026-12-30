@@ -1,7 +1,7 @@
 package net.fernyam.chaosmania.util;
 
 import net.fernyam.chaosmania.data.settings.*;
-import net.fernyam.chaosmania.data.settings.custom.*;
+import net.fernyam.chaosmania.data.settings.custom.client.*;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.npc.VillagerProfession;
@@ -12,43 +12,43 @@ import net.minecraft.world.level.block.Block;
 public class PermissionHelper {
 
     private static BlockSettings getGlobalBlock() {
-        return SettingsManager.getBlockSettings(SettingsManager.ALL_PLAYER_UUID);
+        return ClientSettingsManager.getBlockSettings(ClientSettingsManager.ALL_PLAYER_UUID);
     }
 
     private static ItemSettings getGlobalItem() {
-        return SettingsManager.getItemSettings(SettingsManager.ALL_PLAYER_UUID);
+        return ClientSettingsManager.getItemSettings(ClientSettingsManager.ALL_PLAYER_UUID);
     }
 
     private static SeedSettings getGlobalSeed() {
-        return SettingsManager.getSeedSettings(SettingsManager.ALL_PLAYER_UUID);
+        return ClientSettingsManager.getSeedSettings(ClientSettingsManager.ALL_PLAYER_UUID);
     }
 
     private static VillagerSettings getGlobalVillager() {
-        return SettingsManager.getVillagerSettings(SettingsManager.ALL_PLAYER_UUID);
+        return ClientSettingsManager.getVillagerSettings(ClientSettingsManager.ALL_PLAYER_UUID);
     }
 
     private static MobSettings getGlobalMob() {
-        return SettingsManager.getMobSettings(SettingsManager.ALL_PLAYER_UUID);
+        return ClientSettingsManager.getMobSettings(ClientSettingsManager.ALL_PLAYER_UUID);
     }
 
     private static BlockSettings getPlayerBlock(Player player) {
-        return SettingsManager.getBlockSettings(player.getUUID().toString());
+        return ClientSettingsManager.getBlockSettings(player.getUUID().toString());
     }
 
     private static ItemSettings getPlayerItem(Player player) {
-        return SettingsManager.getItemSettings(player.getUUID().toString());
+        return ClientSettingsManager.getItemSettings(player.getUUID().toString());
     }
 
     private static SeedSettings getPlayerSeed(Player player) {
-        return SettingsManager.getSeedSettings(player.getUUID().toString());
+        return ClientSettingsManager.getSeedSettings(player.getUUID().toString());
     }
 
     private static VillagerSettings getPlayerVillager(Player player) {
-        return SettingsManager.getVillagerSettings(player.getUUID().toString());
+        return ClientSettingsManager.getVillagerSettings(player.getUUID().toString());
     }
 
     private static MobSettings getPlayerMob(Player player) {
-        return SettingsManager.getMobSettings(player.getUUID().toString());
+        return ClientSettingsManager.getMobSettings(player.getUUID().toString());
     }
 
     // ==================== Блоки ====================

@@ -2,7 +2,7 @@ package net.fernyam.chaosmania;
 
 import net.fernyam.chaosmania.client.ClientInputHandler;
 import net.fernyam.chaosmania.client.KeyBindings;
-import net.fernyam.chaosmania.data.settings.SettingsManager;
+import net.fernyam.chaosmania.data.settings.ClientSettingsManager;
 import net.fernyam.chaosmania.event.MobClickEvent;
 import net.fernyam.chaosmania.event.ModLoadEvent;
 import net.fernyam.chaosmania.event.blockEvent.BlockBreakEvent;
@@ -50,6 +50,7 @@ public class ChaosManiaMod {
         NeoForge.EVENT_BUS.addListener(MobClickEvent::onRightClickOnMobOne);
         NeoForge.EVENT_BUS.addListener(MobClickEvent::onLeftClickOnMob);
         NeoForge.EVENT_BUS.addListener(MobClickEvent::onRightClickOnMobTwo);
+        NeoForge.EVENT_BUS.addListener(MobClickEvent::onMobReproduction);
 
         NeoForge.EVENT_BUS.addListener(this::onPlayerLoggedIn);
         NeoForge.EVENT_BUS.addListener(this::onEntityJoinLevel);
@@ -72,7 +73,7 @@ public class ChaosManiaMod {
     @SubscribeEvent
     public void onServerStarting(ServerStartingEvent event)
     {
-        SettingsManager.loadCache();
+        ClientSettingsManager.loadCache();
     }
 
     // ← Добавьте аннотацию @SubscribeEvent
@@ -85,7 +86,7 @@ public class ChaosManiaMod {
         String uuid = player.getStringUUID();
         String name = player.getName().getString();
 
-        SettingsManager.addNewPlayer(name, uuid);
+        ClientSettingsManager.addNewPlayer(name, uuid);
     }
 
     // ← Добавьте аннотацию @SubscribeEvent

@@ -2,7 +2,7 @@ package net.fernyam.chaosmania.gui;
 
 import java.util.Objects;
 
-import static net.fernyam.chaosmania.data.settings.SettingsManager.ALL_PLAYER_UUID;
+import static net.fernyam.chaosmania.data.settings.ClientSettingsManager.ALL_PLAYER_UUID;
 
 public class PlayerInfoData {
     private final String uuid;

@@ -1,7 +1,7 @@
 package net.fernyam.chaosmania.util;
 
-import net.fernyam.chaosmania.data.settings.SettingsManager;
-import net.fernyam.chaosmania.data.settings.custom.*;
+import net.fernyam.chaosmania.data.settings.ClientSettingsManager;
+import net.fernyam.chaosmania.data.settings.custom.client.*;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.Item;
@@ -15,7 +15,7 @@ public class SettingsHelper {
         if (block == null || uuid == null) return;
         String id = BuiltInRegistries.BLOCK.getKey(block).toString();
 
-        BlockSettings settings = SettingsManager.getBlockSettings(uuid);
+        BlockSettings settings = ClientSettingsManager.getBlockSettings(uuid);
         if (settings == null) return;
 
         if (settings.isBlockExists(id)) {
@@ -23,82 +23,82 @@ public class SettingsHelper {
         } else {
             settings.addBlock(id);
         }
-        SettingsManager.saveBlockSettings(uuid);
+        ClientSettingsManager.saveBlockSettings(uuid);
     }
 
     public static void toggleBlockPlace(String uuid, String blockId) {
-        BlockSettings settings = SettingsManager.getBlockSettings(uuid);
+        BlockSettings settings = ClientSettingsManager.getBlockSettings(uuid);
         if (settings == null) return;
         settings.toggleBlockPlace(blockId);
-        SettingsManager.saveBlockSettings(uuid);
+        ClientSettingsManager.saveBlockSettings(uuid);
     }
 
     public static void toggleBlockBreak(String uuid, String blockId) {
-        BlockSettings settings = SettingsManager.getBlockSettings(uuid);
+        BlockSettings settings = ClientSettingsManager.getBlockSettings(uuid);
         if (settings == null) return;
         settings.toggleBlockBreak(blockId);
-        SettingsManager.saveBlockSettings(uuid);
+        ClientSettingsManager.saveBlockSettings(uuid);
     }
 
     public static void toggleBlockRightClick(String uuid, String blockId) {
-        BlockSettings settings = SettingsManager.getBlockSettings(uuid);
+        BlockSettings settings = ClientSettingsManager.getBlockSettings(uuid);
         if (settings == null) return;
         settings.toggleBlockRightClick(blockId);
-        SettingsManager.saveBlockSettings(uuid);
+        ClientSettingsManager.saveBlockSettings(uuid);
     }
 
     public static void toggleBlockLeftClick(String uuid, String blockId) {
-        BlockSettings settings = SettingsManager.getBlockSettings(uuid);
+        BlockSettings settings = ClientSettingsManager.getBlockSettings(uuid);
         if (settings == null) return;
         settings.toggleBlockLeftClick(blockId);
-        SettingsManager.saveBlockSettings(uuid);
+        ClientSettingsManager.saveBlockSettings(uuid);
     }
 
     public static void toggleBlockPlaceControl(String uuid) {
-        BlockSettings settings = SettingsManager.getBlockSettings(uuid);
+        BlockSettings settings = ClientSettingsManager.getBlockSettings(uuid);
         if (settings == null) return;
         settings.toggleGlobalPlaceBlock();
-        SettingsManager.saveBlockSettings(uuid);
+        ClientSettingsManager.saveBlockSettings(uuid);
     }
 
     public static void toggleBlockBreakControl(String uuid) {
-        BlockSettings settings = SettingsManager.getBlockSettings(uuid);
+        BlockSettings settings = ClientSettingsManager.getBlockSettings(uuid);
         if (settings == null) return;
         settings.toggleGlobalBreakBlock();
-        SettingsManager.saveBlockSettings(uuid);
+        ClientSettingsManager.saveBlockSettings(uuid);
     }
 
     public static void toggleBlockRightClickControl(String uuid) {
-        BlockSettings settings = SettingsManager.getBlockSettings(uuid);
+        BlockSettings settings = ClientSettingsManager.getBlockSettings(uuid);
         if (settings == null) return;
         settings.toggleGlobalRightClickBlock();
-        SettingsManager.saveBlockSettings(uuid);
+        ClientSettingsManager.saveBlockSettings(uuid);
     }
 
     public static void toggleBlockLeftClickControl(String uuid) {
-        BlockSettings settings = SettingsManager.getBlockSettings(uuid);
+        BlockSettings settings = ClientSettingsManager.getBlockSettings(uuid);
         if (settings == null) return;
         settings.toggleGlobalLeftClickBlock();
-        SettingsManager.saveBlockSettings(uuid);
+        ClientSettingsManager.saveBlockSettings(uuid);
     }
 
     public static boolean canPlaceBlock(String uuid, String blockId) {
-        BlockSettings settings = SettingsManager.getBlockSettings(uuid);
+        BlockSettings settings = ClientSettingsManager.getBlockSettings(uuid);
         return settings != null && settings.canPlaceBlock(blockId);
     }
 
     public static boolean canBreakBlock(String uuid, String blockId) {
-        BlockSettings settings = SettingsManager.getBlockSettings(uuid);
+        BlockSettings settings = ClientSettingsManager.getBlockSettings(uuid);
         return settings != null && settings.canBreakBlock(blockId);
     }
 
     public static boolean canRightClickBlock(String uuid, String blockId) {
-        BlockSettings settings = SettingsManager.getBlockSettings(uuid);
+        BlockSettings settings = ClientSettingsManager.getBlockSettings(uuid);
         return settings != null && settings.canRightClickBlock(blockId);
     }
 
     public static boolean canLeftClickBlock(String uuid, String blockId) {
-        BlockSettings settings = SettingsManager.getBlockSettings(uuid);
+        BlockSettings settings = ClientSettingsManager.getBlockSettings(uuid);
         return settings != null && settings.canLeftClickBlock(blockId);
     }
 
@@ -108,7 +108,7 @@ public class SettingsHelper {
         if (item == null || uuid == null) return;
         String id = BuiltInRegistries.ITEM.getKey(item).toString();
 
-        ItemSettings settings = SettingsManager.getItemSettings(uuid);
+        ItemSettings settings = ClientSettingsManager.getItemSettings(uuid);
         if (settings == null) return;
 
         if (settings.isItemExists(id)) {
@@ -116,44 +116,44 @@ public class SettingsHelper {
         } else {
             settings.addItem(id);
         }
-        SettingsManager.saveItemSettings(uuid);
+        ClientSettingsManager.saveItemSettings(uuid);
     }
 
     public static void toggleItemDrop(String uuid, String itemId) {
-        ItemSettings settings = SettingsManager.getItemSettings(uuid);
+        ItemSettings settings = ClientSettingsManager.getItemSettings(uuid);
         if (settings == null) return;
         settings.toggleItemDrop(itemId);
-        SettingsManager.saveItemSettings(uuid);
+        ClientSettingsManager.saveItemSettings(uuid);
     }
 
     public static void toggleItemPickup(String uuid, String itemId) {
-        ItemSettings settings = SettingsManager.getItemSettings(uuid);
+        ItemSettings settings = ClientSettingsManager.getItemSettings(uuid);
         if (settings == null) return;
         settings.toggleItemPickup(itemId);
-        SettingsManager.saveItemSettings(uuid);
+        ClientSettingsManager.saveItemSettings(uuid);
     }
 
     public static void toggleItemDropControl(String uuid) {
-        ItemSettings settings = SettingsManager.getItemSettings(uuid);
+        ItemSettings settings = ClientSettingsManager.getItemSettings(uuid);
         if (settings == null) return;
         settings.toggleGlobalDropItem();
-        SettingsManager.saveItemSettings(uuid);
+        ClientSettingsManager.saveItemSettings(uuid);
     }
 
     public static void toggleItemPickupControl(String uuid) {
-        ItemSettings settings = SettingsManager.getItemSettings(uuid);
+        ItemSettings settings = ClientSettingsManager.getItemSettings(uuid);
         if (settings == null) return;
         settings.toggleGlobalPickupItem();
-        SettingsManager.saveItemSettings(uuid);
+        ClientSettingsManager.saveItemSettings(uuid);
     }
 
     public static boolean canDropItem(String uuid, String itemId) {
-        ItemSettings settings = SettingsManager.getItemSettings(uuid);
+        ItemSettings settings = ClientSettingsManager.getItemSettings(uuid);
         return settings != null && settings.canDropItem(itemId);
     }
 
     public static boolean canPickupItem(String uuid, String itemId) {
-        ItemSettings settings = SettingsManager.getItemSettings(uuid);
+        ItemSettings settings = ClientSettingsManager.getItemSettings(uuid);
         return settings != null && settings.canPickupItem(itemId);
     }
 
@@ -163,7 +163,7 @@ public class SettingsHelper {
         if (seed == null || uuid == null) return;
         String id = BuiltInRegistries.ITEM.getKey(seed).toString();
 
-        SeedSettings settings = SettingsManager.getSeedSettings(uuid);
+        SeedSettings settings = ClientSettingsManager.getSeedSettings(uuid);
         if (settings == null) return;
 
         if (settings.isSeedExists(id)) {
@@ -171,25 +171,25 @@ public class SettingsHelper {
         } else {
             settings.addSeed(id);
         }
-        SettingsManager.saveSeedSettings(uuid);
+        ClientSettingsManager.saveSeedSettings(uuid);
     }
 
     public static void toggleSeedPlanting(String uuid, String seedId) {
-        SeedSettings settings = SettingsManager.getSeedSettings(uuid);
+        SeedSettings settings = ClientSettingsManager.getSeedSettings(uuid);
         if (settings == null) return;
         settings.toggleSeedPlant(seedId);
-        SettingsManager.saveSeedSettings(uuid);
+        ClientSettingsManager.saveSeedSettings(uuid);
     }
 
     public static void toggleSeedPlantControl(String uuid) {
-        SeedSettings settings = SettingsManager.getSeedSettings(uuid);
+        SeedSettings settings = ClientSettingsManager.getSeedSettings(uuid);
         if (settings == null) return;
         settings.toggleGlobalPlantSeed();
-        SettingsManager.saveSeedSettings(uuid);
+        ClientSettingsManager.saveSeedSettings(uuid);
     }
 
     public static boolean canPlantSeed(String uuid, String seedId) {
-        SeedSettings settings = SettingsManager.getSeedSettings(uuid);
+        SeedSettings settings = ClientSettingsManager.getSeedSettings(uuid);
         return settings != null && settings.canPlantSeed(seedId);
     }
 
@@ -198,7 +198,7 @@ public class SettingsHelper {
     public static void toggleVillagerInList(String uuid, String professionId) {
         if (professionId == null || uuid == null) return;
 
-        VillagerSettings settings = SettingsManager.getVillagerSettings(uuid);
+        VillagerSettings settings = ClientSettingsManager.getVillagerSettings(uuid);
         if (settings == null) return;
 
         if (settings.isProfessionExists(professionId)) {
@@ -206,37 +206,37 @@ public class SettingsHelper {
         } else {
             settings.addProfession(professionId);
         }
-        SettingsManager.saveVillagerSettings(uuid);
+        ClientSettingsManager.saveVillagerSettings(uuid);
     }
 
     public static void toggleVillagerTrade(String uuid, String professionId) {
-        VillagerSettings settings = SettingsManager.getVillagerSettings(uuid);
+        VillagerSettings settings = ClientSettingsManager.getVillagerSettings(uuid);
         if (settings == null) return;
         settings.toggleProfessionTrade(professionId);
-        SettingsManager.saveVillagerSettings(uuid);
+        ClientSettingsManager.saveVillagerSettings(uuid);
     }
 
     public static void toggleVillagerTradeControl(String uuid) {
-        VillagerSettings settings = SettingsManager.getVillagerSettings(uuid);
+        VillagerSettings settings = ClientSettingsManager.getVillagerSettings(uuid);
         if (settings == null) return;
         settings.toggleGlobalTradeVillager();
-        SettingsManager.saveVillagerSettings(uuid);
+        ClientSettingsManager.saveVillagerSettings(uuid);
     }
 
     public static void toggleWanderingTraderControl(String uuid) {
-        VillagerSettings settings = SettingsManager.getVillagerSettings(uuid);
+        VillagerSettings settings = ClientSettingsManager.getVillagerSettings(uuid);
         if (settings == null) return;
         settings.toggleGlobalTradeWanderingTrader();
-        SettingsManager.saveVillagerSettings(uuid);
+        ClientSettingsManager.saveVillagerSettings(uuid);
     }
 
     public static boolean canTradeWithVillager(String uuid, String professionId) {
-        VillagerSettings settings = SettingsManager.getVillagerSettings(uuid);
+        VillagerSettings settings = ClientSettingsManager.getVillagerSettings(uuid);
         return settings != null && settings.canTradeWithVillager(professionId);
     }
 
     public static boolean canTradeWithWanderingTrader(String uuid) {
-        VillagerSettings settings = SettingsManager.getVillagerSettings(uuid);
+        VillagerSettings settings = ClientSettingsManager.getVillagerSettings(uuid);
         return settings != null && settings.canTradeWithWanderingTrader();
     }
 
@@ -246,7 +246,7 @@ public class SettingsHelper {
         if (entityType == null || uuid == null) return;
         String id = BuiltInRegistries.ENTITY_TYPE.getKey(entityType).toString();
 
-        MobSettings settings = SettingsManager.getMobSettings(uuid);
+        MobSettings settings = ClientSettingsManager.getMobSettings(uuid);
         if (settings == null) return;
 
         if (settings.isMobExists(id)) {
@@ -254,44 +254,44 @@ public class SettingsHelper {
         } else {
             settings.addMob(id);
         }
-        SettingsManager.saveMobSettings(uuid);
+        ClientSettingsManager.saveMobSettings(uuid);
     }
 
     public static void toggleMobRightClick(String uuid, String animalId) {
-        MobSettings settings = SettingsManager.getMobSettings(uuid);
+        MobSettings settings = ClientSettingsManager.getMobSettings(uuid);
         if (settings == null) return;
         settings.toggleMobRightClick(animalId);
-        SettingsManager.saveMobSettings(uuid);
+        ClientSettingsManager.saveMobSettings(uuid);
     }
 
     public static void toggleMobLeftClick(String uuid, String animalId) {
-        MobSettings settings = SettingsManager.getMobSettings(uuid);
+        MobSettings settings = ClientSettingsManager.getMobSettings(uuid);
         if (settings == null) return;
         settings.toggleMobLeftClick(animalId);
-        SettingsManager.saveMobSettings(uuid);
+        ClientSettingsManager.saveMobSettings(uuid);
     }
 
     public static void toggleMobRightClickControl(String uuid) {
-        MobSettings settings = SettingsManager.getMobSettings(uuid);
+        MobSettings settings = ClientSettingsManager.getMobSettings(uuid);
         if (settings == null) return;
         settings.toggleGlobalRightClick();
-        SettingsManager.saveMobSettings(uuid);
+        ClientSettingsManager.saveMobSettings(uuid);
     }
 
     public static void toggleMobLeftClickControl(String uuid) {
-        MobSettings settings = SettingsManager.getMobSettings(uuid);
+        MobSettings settings = ClientSettingsManager.getMobSettings(uuid);
         if (settings == null) return;
         settings.toggleGlobalLeftClick();
-        SettingsManager.saveMobSettings(uuid);
+        ClientSettingsManager.saveMobSettings(uuid);
     }
 
     public static boolean canRightClickMob(String uuid, String animalId) {
-        MobSettings settings = SettingsManager.getMobSettings(uuid);
+        MobSettings settings = ClientSettingsManager.getMobSettings(uuid);
         return settings != null && settings.canRightClickMob(animalId);
     }
 
     public static boolean canLeftClickMob(String uuid, String animalId) {
-        MobSettings settings = SettingsManager.getMobSettings(uuid);
+        MobSettings settings = ClientSettingsManager.getMobSettings(uuid);
         return settings != null && settings.canLeftClickMob(animalId);
     }
 
@@ -300,7 +300,7 @@ public class SettingsHelper {
     public static void toggleModInList(String uuid, String modId) {
         if (modId == null || uuid == null) return;
 
-        ModSettings settings = SettingsManager.getModSettings(uuid);
+        ModSettings settings = ClientSettingsManager.getModSettings(uuid);
         if (settings == null) return;
 
         if (settings.isModExists(modId)) {
@@ -308,25 +308,25 @@ public class SettingsHelper {
         } else {
             settings.addMod(modId);
         }
-        SettingsManager.saveModSettings(uuid);
+        ClientSettingsManager.saveModSettings(uuid);
     }
 
     public static void toggleModLoad(String uuid, String modId) {
-        ModSettings settings = SettingsManager.getModSettings(uuid);
+        ModSettings settings = ClientSettingsManager.getModSettings(uuid);
         if (settings == null) return;
         settings.toggleModLoad(modId);
-        SettingsManager.saveModSettings(uuid);
+        ClientSettingsManager.saveModSettings(uuid);
     }
 
     public static void toggleModLoadControl(String uuid) {
-        ModSettings settings = SettingsManager.getModSettings(uuid);
+        ModSettings settings = ClientSettingsManager.getModSettings(uuid);
         if (settings == null) return;
         settings.toggleGlobalLoadMod();
-        SettingsManager.saveModSettings(uuid);
+        ClientSettingsManager.saveModSettings(uuid);
     }
 
     public static boolean canLoadMod(String uuid, String modId) {
-        ModSettings settings = SettingsManager.getModSettings(uuid);
+        ModSettings settings = ClientSettingsManager.getModSettings(uuid);
         return settings != null && settings.canLoadMod(modId);
     }
 }

@@ -2,7 +2,7 @@ package net.fernyam.chaosmania.gui.custom;
 
 import net.fernyam.chaosmania.ChaosManiaMod;
 import net.fernyam.chaosmania.data.settings.*;
-import net.fernyam.chaosmania.data.settings.custom.*;
+import net.fernyam.chaosmania.data.settings.custom.client.*;
 import net.fernyam.chaosmania.gui.PlayerInfoData;
 import net.fernyam.chaosmania.gui.custom.screen.*;
 import net.fernyam.chaosmania.gui.custom.scrolls.*;
@@ -27,7 +27,7 @@ import java.util.*;
 import java.util.stream.Collectors;
 
 import static net.fernyam.chaosmania.ChaosManiaMod.MOD_ID;
-import static net.fernyam.chaosmania.data.settings.SettingsManager.*;
+import static net.fernyam.chaosmania.data.settings.ClientSettingsManager.*;
 
 enum ButtonSelect {
     BlockSetting,
@@ -38,6 +38,11 @@ enum ButtonSelect {
     MobSetting
 }
 
+enum Environment
+{
+    Client,
+    Server
+}
 
 public class MainSettingScreen extends Screen {
 
@@ -61,6 +66,7 @@ public class MainSettingScreen extends Screen {
 
     public static PlayerInfoData selectedPlayer;
     private static ButtonSelect selectButton;
+    private static Environment environment = Environment.Client;
 
     // Кешированные списки
     private List<BlockEntry> allBlocksMasterList = new ArrayList<>();
@@ -97,6 +103,7 @@ public class MainSettingScreen extends Screen {
     private Button SpecialModLoadingSettingButton;
     private Button SpecialMobSettingButton;
     private Button LogButton;
+    private Button EnvironmentButton;
 
     private boolean IsActiveSpecialSettingButton;
 
@@ -513,7 +520,7 @@ public class MainSettingScreen extends Screen {
 
                 // Если онлайн игрок есть, но его нет в настройках - добавляем
                 if (!getAllPlayerUuids().contains(uuid)) {
-                    SettingsManager.addNewPlayer(name, uuid);
+                    ClientSettingsManager.addNewPlayer(name, uuid);
                 }
             }
         }
@@ -525,7 +532,7 @@ public class MainSettingScreen extends Screen {
             playersSet.add(new PlayerInfoData(uuid, name));
 
             if (!getAllPlayerUuids().contains(uuid)) {
-                SettingsManager.addNewPlayer(name, uuid);
+                ClientSettingsManager.addNewPlayer(name, uuid);
             }
         }
 
@@ -541,13 +548,13 @@ public class MainSettingScreen extends Screen {
 
     private void synchronizePlayers() {
         // Получаем все UUID из всех типов настроек
-        Set<String> blockPlayers = new HashSet<>(SettingsManager.getAllBlockPlayers());
-        Set<String> itemPlayers = new HashSet<>(SettingsManager.getAllItemPlayers());
-        Set<String> seedPlayers = new HashSet<>(SettingsManager.getAllSeedPlayers());
-        Set<String> villagerPlayers = new HashSet<>(SettingsManager.getAllVillagerPlayers());
-        Set<String> animalPlayers = new HashSet<>(SettingsManager.getAllMobPlayers());
-        Set<String> modPlayers = new HashSet<>(SettingsManager.getAllModPlayers());
-        Set<String> mobPlayers = new HashSet<>(SettingsManager.getAllMobPlayers());
+        Set<String> blockPlayers = new HashSet<>(ClientSettingsManager.getAllBlockPlayers());
+        Set<String> itemPlayers = new HashSet<>(ClientSettingsManager.getAllItemPlayers());
+        Set<String> seedPlayers = new HashSet<>(ClientSettingsManager.getAllSeedPlayers());
+        Set<String> villagerPlayers = new HashSet<>(ClientSettingsManager.getAllVillagerPlayers());
+        Set<String> animalPlayers = new HashSet<>(ClientSettingsManager.getAllMobPlayers());
+        Set<String> modPlayers = new HashSet<>(ClientSettingsManager.getAllModPlayers());
+        Set<String> mobPlayers = new HashSet<>(ClientSettingsManager.getAllMobPlayers());
 
         // Объединяем все UUID в один набор
         Set<String> allUuids = new HashSet<>();
@@ -572,48 +579,48 @@ public class MainSettingScreen extends Screen {
             // Проверяем блоки
             if (!blockPlayers.contains(uuid)) {
                 BlockSettings blockSettings = new BlockSettings(uuid, name);
-                SettingsManager.addBlockPlayer(uuid, blockSettings);
+                ClientSettingsManager.addBlockPlayer(uuid, blockSettings);
                 ChaosManiaMod.LOGGER.debug("Added missing player {} to block settings", uuid);
             }
 
             // Проверяем предметы
             if (!itemPlayers.contains(uuid)) {
                 ItemSettings itemSettings = new ItemSettings(uuid, name);
-                SettingsManager.addItemPlayer(uuid, itemSettings);
+                ClientSettingsManager.addItemPlayer(uuid, itemSettings);
                 ChaosManiaMod.LOGGER.debug("Added missing player {} to item settings", uuid);
             }
 
             // Проверяем семена
             if (!seedPlayers.contains(uuid)) {
                 SeedSettings seedSettings = new SeedSettings(uuid, name);
-                SettingsManager.addSeedPlayer(uuid, seedSettings);
+                ClientSettingsManager.addSeedPlayer(uuid, seedSettings);
                 ChaosManiaMod.LOGGER.debug("Added missing player {} to seed settings", uuid);
             }
 
             // Проверяем жителей
             if (!villagerPlayers.contains(uuid)) {
                 VillagerSettings villagerSettings = new VillagerSettings(uuid, name);
-                SettingsManager.addVillagerPlayer(uuid, villagerSettings);
+                ClientSettingsManager.addVillagerPlayer(uuid, villagerSettings);
                 ChaosManiaMod.LOGGER.debug("Added missing player {} to villager settings", uuid);
             }
 
             // Проверяем животных
             if (!animalPlayers.contains(uuid)) {
                 MobSettings mobSettings = new MobSettings(uuid, name);
-                SettingsManager.addMobPlayer(uuid, mobSettings);
+                ClientSettingsManager.addMobPlayer(uuid, mobSettings);
                 ChaosManiaMod.LOGGER.debug("Added missing player {} to animal settings", uuid);
             }
 
             // Проверяем моды
             if (!modPlayers.contains(uuid)) {
                 ModSettings modSettings = new ModSettings(uuid, name);
-                SettingsManager.addModPlayer(uuid, modSettings);
+                ClientSettingsManager.addModPlayer(uuid, modSettings);
                 ChaosManiaMod.LOGGER.debug("Added missing player {} to mod settings", uuid);
             }
 
             if(!mobPlayers.contains(uuid)) {
                 MobSettings mobSettings = new MobSettings(uuid , name);
-                SettingsManager.addMobPlayer(uuid , mobSettings);
+                ClientSettingsManager.addMobPlayer(uuid , mobSettings);
                 ChaosManiaMod.LOGGER.debug("Added missing player {} to mob setting" , uuid);
             }
         }
@@ -621,46 +628,46 @@ public class MainSettingScreen extends Screen {
 
     private Set<String> getAllPlayerUuids() {
         Set<String> uuids = new HashSet<>();
-        uuids.addAll(SettingsManager.getAllBlockPlayers());
-        uuids.addAll(SettingsManager.getAllItemPlayers());
-        uuids.addAll(SettingsManager.getAllSeedPlayers());
-        uuids.addAll(SettingsManager.getAllVillagerPlayers());
-        uuids.addAll(SettingsManager.getAllModPlayers());
-        uuids.addAll(SettingsManager.getAllMobPlayers());
+        uuids.addAll(ClientSettingsManager.getAllBlockPlayers());
+        uuids.addAll(ClientSettingsManager.getAllItemPlayers());
+        uuids.addAll(ClientSettingsManager.getAllSeedPlayers());
+        uuids.addAll(ClientSettingsManager.getAllVillagerPlayers());
+        uuids.addAll(ClientSettingsManager.getAllModPlayers());
+        uuids.addAll(ClientSettingsManager.getAllMobPlayers());
         return uuids;
     }
 
     private String getPlayerName(String uuid) {
         // Пробуем получить имя из блоков
-        var blockSettings = SettingsManager.getBlockSettings(uuid);
+        var blockSettings = ClientSettingsManager.getBlockSettings(uuid);
         if (blockSettings != null && blockSettings.getNamePlayer() != null) {
             return blockSettings.getNamePlayer();
         }
 
         // Пробуем получить имя из предметов
-        var itemSettings = SettingsManager.getItemSettings(uuid);
+        var itemSettings = ClientSettingsManager.getItemSettings(uuid);
         if (itemSettings != null && itemSettings.getNamePlayer() != null) {
             return itemSettings.getNamePlayer();
         }
 
         // Пробуем получить имя из семян
-        var seedSettings = SettingsManager.getSeedSettings(uuid);
+        var seedSettings = ClientSettingsManager.getSeedSettings(uuid);
         if (seedSettings != null && seedSettings.getNamePlayer() != null) {
             return seedSettings.getNamePlayer();
         }
 
         // Пробуем получить имя из жителей
-        var villagerSettings = SettingsManager.getVillagerSettings(uuid);
+        var villagerSettings = ClientSettingsManager.getVillagerSettings(uuid);
         if (villagerSettings != null && villagerSettings.getNamePlayer() != null) {
             return villagerSettings.getNamePlayer();
         }
 
-        var modSettings = SettingsManager.getModSettings(uuid);
+        var modSettings = ClientSettingsManager.getModSettings(uuid);
         if(modSettings != null && modSettings.getNamePlayer() != null) {
             return modSettings.getNamePlayer();
         }
 
-        var mobSettings = SettingsManager.getMobSettings(uuid);
+        var mobSettings = ClientSettingsManager.getMobSettings(uuid);
         if(mobSettings != null && mobSettings.getNamePlayer() != null) {
             return mobSettings.getNamePlayer();
         }
@@ -689,20 +696,51 @@ public class MainSettingScreen extends Screen {
         int startX = (getWidth() - totalWidth) / 2;
         int startY = 5;
 
-        createMainButtons(startX, startY, buttonWidth);
-        createSpecialButtons(startX, startY, buttonWidth);
-        createScrolls();
-        createSearchBox();
+        createAdditionalButtons(startX, startY, buttonWidth);
 
-        if (selectButton != null) {
-            setupSelectedMode(buttonWidth);
+        if(environment == Environment.Client)
+        {
+            createMainButtons(startX, startY, buttonWidth);
+            createSpecialButtons(startX, startY, buttonWidth);
+            if (playerListScroll == null) createScrolls();
+            if (searchAllSelectObj == null) createSearchBox();
+
+            if (selectButton != null) {
+                setupSelectedMode(buttonWidth);
+            }
+
+            if (IsActiveSpecialSettingButton) {
+                addSpecialButtons();
+            }
+
+            updateButtonStates();
         }
+    }
 
-        if (IsActiveSpecialSettingButton) {
-            addSpecialButtons();
-        }
+    private void createAdditionalButtons(int startX, int startY, int buttonWidth)
+    {
+        LogButton = Button.builder(
+                Component.literal("L"),
+                button -> {}
+        ).bounds(8, getHeight() - 20, 12, 12).build();
 
-        updateButtonStates();
+        EnvironmentButton = Button.builder(
+                Component.literal(environment.toString()),
+                button -> {
+                    if(environment == Environment.Server)
+                    {
+                        environment = Environment.Client;
+                    }
+                    else
+                    {
+                        environment = Environment.Server;
+                    }
+                    init();
+                }
+        ).bounds(10, getHeight() - 40, 40, 12).build();
+
+        this.addRenderableWidget(LogButton);
+        this.addRenderableWidget(EnvironmentButton);
     }
 
     private void createMainButtons(int startX, int startY, int buttonWidth) {
@@ -732,15 +770,10 @@ public class MainSettingScreen extends Screen {
                 }
         ).bounds(startX + (buttonWidth + BUTTON_SPACING) * 2, startY, buttonWidth, BUTTON_HEIGHT).build();
 
-        LogButton = Button.builder(
-                Component.literal("L"),
-                button -> {}
-        ).bounds(8, getHeight() - 20, 12, 12).build();
 
         this.addRenderableWidget(BlockButton);
         this.addRenderableWidget(ItemButton);
         this.addRenderableWidget(SpecialSettingButton);
-        this.addRenderableWidget(LogButton);
     }
 
     private void createSpecialButtons(int startX, int startY, int buttonWidth) {
@@ -1001,11 +1034,11 @@ public class MainSettingScreen extends Screen {
                         var modText = addModInModList.getValue();
                         if(!modText.isEmpty())
                         {
-                            var settings = SettingsManager.getModSettings(selectedPlayer.getUuid());
+                            var settings = ClientSettingsManager.getModSettings(selectedPlayer.getUuid());
                             if (settings != null) {
                                 if (!settings.isModExists(modText)) {
                                     settings.addMod(modText);
-                                    SettingsManager.saveModSettings(selectedPlayer.getUuid());
+                                    ClientSettingsManager.saveModSettings(selectedPlayer.getUuid());
                                 }
                             }
                             init();
@@ -1097,14 +1130,17 @@ public class MainSettingScreen extends Screen {
     public void render(@NotNull GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTick) {
         guiGraphics.fill(0, 0, getWidth(), getHeight(), 0xCC000000);
 
-        if (selectButton == null) {
-            renderTitle(guiGraphics, "§lВыберите категорию возможностей §r", 0xE1A12D);
-        } else {
-            renderBackground(guiGraphics);
-            if (selectedPlayer == null) {
-                renderTitle(guiGraphics, "§lВыберите игрока §r", 0x7F7D7A);
+        if(environment == Environment.Client)
+        {
+            if (selectButton == null) {
+                renderTitle(guiGraphics, "§lВыберите категорию возможностей §r", 0xE1A12D);
             } else {
-                renderToolsLabel(guiGraphics);
+                renderBackground(guiGraphics);
+                if (selectedPlayer == null) {
+                    renderTitle(guiGraphics, "§lВыберите игрока §r", 0x7F7D7A);
+                } else {
+                    renderToolsLabel(guiGraphics);
+                }
             }
         }
 
@@ -1124,7 +1160,7 @@ public class MainSettingScreen extends Screen {
 
     private void renderBackground(GuiGraphics guiGraphics) {
         guiGraphics.blit(BACKGROUND_TEXTURE, getWidth() / 2 + 75, getHeight() / 2 - 155 / 2, 0, 0, toolBackgroundWidth, toolBackgroundHeight, toolBackgroundWidth, toolBackgroundHeight);
-        guiGraphics.blit(BACKGROUND_TEXTURE, getWidth() / 2 - 108, getHeight() / 2 - 100, 0, 0, this.objScrollBackgroundWidth, this.objScrollBackgroundHeight, this.objScrollBackgroundWidth, this.objScrollBackgroundHeight);
+        guiGraphics.blit(BACKGROUND_TEXTURE, getWidth() / 2 - 108, getHeight() / 2 - 100, 0, 0, objScrollBackgroundWidth, objScrollBackgroundHeight, objScrollBackgroundWidth, objScrollBackgroundHeight);
     }
 
     private void renderToolsLabel(GuiGraphics guiGraphics) {

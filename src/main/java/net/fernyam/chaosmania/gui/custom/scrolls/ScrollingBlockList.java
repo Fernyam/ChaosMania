@@ -1,48 +1,91 @@
 package net.fernyam.chaosmania.gui.custom.scrolls;
 
-import net.fernyam.chaosmania.gui.custom.base.BaseScrollingList;
 import net.fernyam.chaosmania.gui.custom.MainSettingScreen;
+import net.fernyam.chaosmania.gui.custom.base.CustomScrollingList;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
-import net.minecraft.client.gui.components.ObjectSelectionList;
 import net.minecraft.client.gui.components.Tooltip;
+import net.minecraft.client.gui.components.events.GuiEventListener;
+import net.minecraft.client.gui.narration.NarrationElementOutput;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
-import org.jetbrains.annotations.NotNull;
 
 import java.util.List;
+import java.util.HashMap;
+import java.util.Map;
 
 import static net.fernyam.chaosmania.util.SettingsHelper.*;
 
-public class ScrollingBlockList extends BaseScrollingList<MainSettingScreen.BlockEntry, ScrollingBlockList.BlockSlot> {
+public class ScrollingBlockList extends CustomScrollingList<MainSettingScreen.BlockEntry, ScrollingBlockList.BlockSlot> {
 
     private static final int SLOT_HEIGHT = 65;
+    private static final int EXPANDED_SLOT_HEIGHT = 100;
+
+    // Храним ID развернутых слотов
+    private final Map<Integer, Boolean> expandedSlots = new HashMap<>();
 
     public ScrollingBlockList(MainSettingScreen parent, int x, int y, int width, int height) {
-        super(parent, x, y, width, height , SLOT_HEIGHT);
+        super(parent, x, y, width, height, SLOT_HEIGHT);
     }
 
     @Override
     public void updateEntries(List<MainSettingScreen.BlockEntry> entries) {
         this.clearEntries();
+        this.clearSlotHeights();
+        this.expandedSlots.clear(); // Очищаем состояние при обновлении
+
         if (entries != null) {
-            entries.forEach(entry -> this.addEntry(new BlockSlot(parent, entry)));
+            for (int i = 0; i < entries.size(); i++) {
+                MainSettingScreen.BlockEntry entry = entries.get(i);
+
+                // По умолчанию все слоты одинаковой высоты
+                setSlotHeight(i, SLOT_HEIGHT);
+
+                this.addEntry(new BlockSlot(parent, entry, i, this));
+            }
         }
     }
 
-    public static class BlockSlot extends ObjectSelectionList.Entry<BlockSlot> {
+    // Метод для переключения состояния слота
+    public void toggleSlotExpanded(int index) {
+        if (expandedSlots.containsKey(index) && expandedSlots.get(index)) {
+            // Сворачиваем
+            expandedSlots.put(index, false);
+            setSlotHeight(index, SLOT_HEIGHT);
+        } else {
+            // Разворачиваем
+            expandedSlots.put(index, true);
+            setSlotHeight(index, EXPANDED_SLOT_HEIGHT);
+        }
+    }
+
+    // Проверка, развернут ли слот
+    public boolean isSlotExpanded(int index) {
+        return expandedSlots.getOrDefault(index, false);
+    }
+
+    @Override
+    protected void renderBackground(GuiGraphics guiGraphics) {
+        guiGraphics.fill(this.getX(), this.getY(), this.getRight(), this.getBottom(), 0xFF656565);
+    }
+
+    public static class BlockSlot extends Entry<BlockSlot> {
         private final MainSettingScreen parent;
         private final MainSettingScreen.BlockEntry entry;
+        private final int index;
+        private final ScrollingBlockList list; // Ссылка на родительский список
         private final Button disablePlaceButton;
         private final Button disableBreakButton;
         private final Button disableRightClickButton;
         private final Button disableLeftClickButton;
 
-        public BlockSlot(MainSettingScreen parent, MainSettingScreen.BlockEntry entry) {
+        public BlockSlot(MainSettingScreen parent, MainSettingScreen.BlockEntry entry, int index, ScrollingBlockList list) {
             this.parent = parent;
             this.entry = entry;
+            this.index = index;
+            this.list = list;
 
             String blockId = BuiltInRegistries.BLOCK.getKey(entry.getBlock()).toString();
             String uuid = MainSettingScreen.getSelectedPlayer() != null ? MainSettingScreen.getSelectedPlayer().getUuid() : null;
@@ -97,73 +140,106 @@ public class ScrollingBlockList extends BaseScrollingList<MainSettingScreen.Bloc
         }
 
         @Override
-        public void render(@NotNull GuiGraphics guiGraphics, int index, int top, int left, int width, int height, int mouseX, int mouseY, boolean hovered, float partialTick) {
+        public Component getNarration() {
+            return Component.literal(entry.getName());
+        }
+
+        @Override
+        public void render(GuiGraphics guiGraphics, int index, int top, int left, int width, int height,
+                           int mouseX, int mouseY, boolean isHovered, boolean isSelected, float partialTick) {
             var font = parent.getMinecraft().font;
             ItemStack stack = entry.getItemStack();
             String name = entry.getName();
 
-            if (hovered) {
-                guiGraphics.fill(left, top, left + width, top + height, 0x44FFFFFF);
-            }
-
-
+            // Иконка
             int iconSize = 16;
             int iconY = top + (height - iconSize) / 2;
             guiGraphics.renderItem(stack, left + 4, iconY);
             guiGraphics.renderItemDecorations(font, stack, left + 4, iconY);
 
-
+            // Название
             int textStartY = top + (height - 24) / 2;
-
-            if (font.width(name) > width - 90) {
-                name = font.plainSubstrByWidth(name, width - 90) + "...";
+            if (font.width(name) > width - 100) {
+                name = font.plainSubstrByWidth(name, width - 100) + "...";
             }
             guiGraphics.drawString(font, name, left + 28, textStartY, 0xFFFFFF, false);
 
+            // ID блока
             ResourceLocation key = BuiltInRegistries.BLOCK.getKey(entry.getBlock());
             String idString = key.toString();
-            if (font.width(idString) > width - 120) {
-                idString = font.plainSubstrByWidth(idString, width - 120) + "...";
+            if (font.width(idString) > width - 130) {
+                idString = font.plainSubstrByWidth(idString, width - 130) + "...";
             }
             guiGraphics.drawString(font, idString, left + 28, textStartY + 12, 0x888888, false);
 
+            // Позиционирование кнопок
+            int buttonSize = 20;
+            int buttonSpacing = 24;
+            int buttonX = left + width - buttonSize - 4;
 
-            int buttonWidth = 20;
-            int buttonHeight = 20;
-            int buttonX = left + width - buttonWidth - 35;
-
-            int groupHeight = 50;
+            int groupHeight = 48;
             int groupStartY = top + (height - groupHeight) / 2;
 
+            // Верхний ряд (Place, Break)
             disablePlaceButton.setX(buttonX);
             disablePlaceButton.setY(groupStartY);
 
-            disableBreakButton.setX(buttonX + 25);
+            disableBreakButton.setX(buttonX - buttonSpacing);
             disableBreakButton.setY(groupStartY);
 
+            // Нижний ряд (Right Click, Left Click)
             disableRightClickButton.setX(buttonX);
-            disableRightClickButton.setY(groupStartY + 25);
+            disableRightClickButton.setY(groupStartY + buttonSpacing);
 
-            disableLeftClickButton.setX(buttonX + 25);
-            disableLeftClickButton.setY(groupStartY + 25);
+            disableLeftClickButton.setX(buttonX - buttonSpacing);
+            disableLeftClickButton.setY(groupStartY + buttonSpacing);
 
+            // Рендерим кнопки
             disablePlaceButton.render(guiGraphics, mouseX, mouseY, partialTick);
             disableBreakButton.render(guiGraphics, mouseX, mouseY, partialTick);
             disableRightClickButton.render(guiGraphics, mouseX, mouseY, partialTick);
             disableLeftClickButton.render(guiGraphics, mouseX, mouseY, partialTick);
+
+
+            if (list.isSlotExpanded(index))
+            {
+                guiGraphics.drawString(font, "idString", left + 28, textStartY + 20, 0x888888, false);
+            }
         }
 
-//        @Override
-//        public boolean mouseClicked(double mouseX, double mouseY, int button) {
-//            return disablePlaceButton.mouseClicked(mouseX, mouseY, button) ||
-//                    disableBreakButton.mouseClicked(mouseX, mouseY, button) ||
-//                    disableRightClickButton.mouseClicked(mouseX, mouseY, button) ||
-//                    disableLeftClickButton.mouseClicked(mouseX, mouseY, button);
-//        }
+        @Override
+        public boolean mouseClicked(double mouseX, double mouseY, int button) {
+            // Проверяем клики по кнопкам
+            if (disablePlaceButton.mouseClicked(mouseX, mouseY, button)) return true;
+            if (disableBreakButton.mouseClicked(mouseX, mouseY, button)) return true;
+            if (disableRightClickButton.mouseClicked(mouseX, mouseY, button)) return true;
+            if (disableLeftClickButton.mouseClicked(mouseX, mouseY, button)) return true;
+
+            // ✅ КЛИК ПО СЛОТУ - переключаем его размер
+            list.toggleSlotExpanded(index);
+
+            // Обновляем выделение
+            list.setSelected(this);
+            return true;
+        }
 
         @Override
-        public @NotNull Component getNarration() {
-            return Component.literal(entry.getName());
+        public boolean mouseReleased(double mouseX, double mouseY, int button) {
+            disablePlaceButton.mouseReleased(mouseX, mouseY, button);
+            disableBreakButton.mouseReleased(mouseX, mouseY, button);
+            disableRightClickButton.mouseReleased(mouseX, mouseY, button);
+            disableLeftClickButton.mouseReleased(mouseX, mouseY, button);
+            return true;
+        }
+
+        @Override
+        public List<? extends GuiEventListener> getChildren() {
+            return List.of(
+                    disablePlaceButton,
+                    disableBreakButton,
+                    disableRightClickButton,
+                    disableLeftClickButton
+            );
         }
     }
 }

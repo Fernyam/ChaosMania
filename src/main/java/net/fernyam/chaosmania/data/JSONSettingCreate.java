@@ -4,7 +4,7 @@
 //import com.google.gson.Gson;
 //import com.google.gson.GsonBuilder;
 //import net.fernyam.chaosmania.ChaosManiaMod;
-//import net.fernyam.chaosmania.data.settings.custom.BlockSettings;
+//import net.fernyam.chaosmania.data.settings.custom.client.BlockSettings;
 //import net.neoforged.fml.loading.FMLPaths;
 //import org.apache.logging.log4j.LogManager;
 //import org.apache.logging.log4j.Logger;

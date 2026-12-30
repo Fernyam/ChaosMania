@@ -1,11 +1,11 @@
-package net.fernyam.chaosmania.data.settings.custom;
+package net.fernyam.chaosmania.data.settings.custom.client;
 
-import net.fernyam.chaosmania.data.settings.BaseSettings;
+import net.fernyam.chaosmania.data.settings.base.BaseClientSettings;
 
 import java.util.ArrayList;
 import java.util.List;
 
-public class ItemSettings extends BaseSettings {
+public class ItemSettings extends BaseClientSettings {
     public static class ItemEntry {
         private String idItem;
         private boolean canDrop = true;

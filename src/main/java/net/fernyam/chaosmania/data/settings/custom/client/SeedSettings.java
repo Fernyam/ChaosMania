@@ -1,11 +1,11 @@
-package net.fernyam.chaosmania.data.settings.custom;
+package net.fernyam.chaosmania.data.settings.custom.client;
 
-import net.fernyam.chaosmania.data.settings.BaseSettings;
+import net.fernyam.chaosmania.data.settings.base.BaseClientSettings;
 
 import java.util.ArrayList;
 import java.util.List;
 
-public class SeedSettings extends BaseSettings {
+public class SeedSettings extends BaseClientSettings {
     public static class SeedEntry {
         private String idSeed;
         private boolean canPlant = true;

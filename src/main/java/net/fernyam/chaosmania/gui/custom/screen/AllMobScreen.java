@@ -1,6 +1,6 @@
 package net.fernyam.chaosmania.gui.custom.screen;
 
-import net.fernyam.chaosmania.data.settings.SettingsManager;
+import net.fernyam.chaosmania.data.settings.ClientSettingsManager;
 import net.fernyam.chaosmania.gui.PlayerInfoData;
 import net.fernyam.chaosmania.gui.custom.MainSettingScreen;
 import net.fernyam.chaosmania.gui.custom.base.BaseSelectionScreen;
@@ -45,31 +45,31 @@ public class AllMobScreen extends BaseSelectionScreen<EntityType<?>>
 
     @Override
     protected void addElementToPlayer(EntityType<?> mob) {
-        var settings = SettingsManager.getMobSettings(player.getUuid());
+        var settings = ClientSettingsManager.getMobSettings(player.getUuid());
         if (settings != null) {
             String id = getElementId(mob);
             if (!settings.isMobExists(id)) {
                 settings.addMob(id);
-                SettingsManager.saveMobSettings(player.getUuid());
+                ClientSettingsManager.saveMobSettings(player.getUuid());
             }
         }
     }
 
     @Override
     protected void removeElementFromPlayer(EntityType<?> mob) {
-        var settings = SettingsManager.getMobSettings(player.getUuid());
+        var settings = ClientSettingsManager.getMobSettings(player.getUuid());
         if (settings != null) {
             String id = getElementId(mob);
             if (settings.isMobExists(id)) {
                 settings.removeMob(id);
-                SettingsManager.saveMobSettings(player.getUuid());
+                ClientSettingsManager.saveMobSettings(player.getUuid());
             }
         }
     }
 
     @Override
     protected boolean isElementInPlayerSettings(EntityType<?> mob) {
-        var settings = SettingsManager.getMobSettings(player.getUuid());
+        var settings = ClientSettingsManager.getMobSettings(player.getUuid());
         return settings != null && settings.isMobExists(getElementId(mob));
     }
 

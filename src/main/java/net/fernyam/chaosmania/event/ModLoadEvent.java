@@ -1,8 +1,8 @@
 package net.fernyam.chaosmania.event;
 
 import net.fernyam.chaosmania.ChaosManiaMod;
-import net.fernyam.chaosmania.data.settings.SettingsManager;
-import net.fernyam.chaosmania.data.settings.custom.ModSettings;
+import net.fernyam.chaosmania.data.settings.ClientSettingsManager;
+import net.fernyam.chaosmania.data.settings.custom.client.ModSettings;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.fml.ModList;
@@ -18,12 +18,12 @@ public class ModLoadEvent {
             String uuid = player.getStringUUID();
 
             // Проверяем, есть ли у игрока настройки модов
-            var modSettings = SettingsManager.getModSettings(uuid);
+            var modSettings = ClientSettingsManager.getModSettings(uuid);
 
             // Если у игрока нет настроек модов - создаем
             if (modSettings == null) {
-                SettingsManager.addNewPlayer(player.getName().getString(), uuid);
-                modSettings = SettingsManager.getModSettings(uuid);
+                ClientSettingsManager.addNewPlayer(player.getName().getString(), uuid);
+                modSettings = ClientSettingsManager.getModSettings(uuid);
             }
 
             // Проверяем все запрещенные моды
@@ -64,7 +64,7 @@ public class ModLoadEvent {
 
     // Дополнительный метод для проверки конкретного мода
     private static boolean isModBlockedForPlayer(String uuid, String modId) {
-        var modSettings = SettingsManager.getModSettings(uuid);
+        var modSettings = ClientSettingsManager.getModSettings(uuid);
         if (modSettings == null) return false;
         if (!modSettings.isModLoadControlEnabled()) return false;
 

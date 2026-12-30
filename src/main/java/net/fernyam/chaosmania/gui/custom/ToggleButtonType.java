@@ -8,7 +8,7 @@ import net.minecraft.network.chat.Component;
 import java.util.function.Consumer;
 import java.util.function.Function;
 
-import static net.fernyam.chaosmania.data.settings.SettingsManager.*;
+import static net.fernyam.chaosmania.data.settings.ClientSettingsManager.*;
 
 public enum ToggleButtonType {
     BLOCK_PLACE("Контроль установки",

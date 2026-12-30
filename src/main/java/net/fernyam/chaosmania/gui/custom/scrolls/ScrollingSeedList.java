@@ -2,6 +2,7 @@ package net.fernyam.chaosmania.gui.custom.scrolls;
 
 import net.fernyam.chaosmania.gui.custom.base.BaseScrollingList;
 import net.fernyam.chaosmania.gui.custom.MainSettingScreen;
+import net.fernyam.chaosmania.gui.custom.base.CustomScrollingList;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.ObjectSelectionList;
@@ -16,11 +17,15 @@ import java.util.List;
 
 import static net.fernyam.chaosmania.util.SettingsHelper.*;
 
-public class ScrollingSeedList extends BaseScrollingList<MainSettingScreen.ItemEntry, ScrollingSeedList.SeedSlot> {
+public class ScrollingSeedList extends CustomScrollingList<MainSettingScreen.ItemEntry, ScrollingSeedList.SeedSlot> {
+
+    private static final int SLOT_HEIGHT = 65;
 
     public ScrollingSeedList(MainSettingScreen parent, int x, int y, int width, int height) {
-        super(parent, x, y, width, height);
+        super(parent, x, y, width, height, SLOT_HEIGHT);
     }
+
+
 
     @Override
     public void updateEntries(List<MainSettingScreen.ItemEntry> entries) {
@@ -30,7 +35,12 @@ public class ScrollingSeedList extends BaseScrollingList<MainSettingScreen.ItemE
         }
     }
 
-    public static class SeedSlot extends ObjectSelectionList.Entry<SeedSlot> {
+    @Override
+    protected void renderBackground(GuiGraphics guiGraphics) {
+        guiGraphics.fill(this.getX(), this.getY(), this.getRight(), this.getBottom(), 0xFF656565);
+    }
+
+    public static class SeedSlot extends Entry<SeedSlot> {
         private final MainSettingScreen parent;
         private final MainSettingScreen.ItemEntry entry;
         private final Button disablePlantButton;
@@ -56,12 +66,13 @@ public class ScrollingSeedList extends BaseScrollingList<MainSettingScreen.ItemE
         }
 
         @Override
-        public void render(@NotNull GuiGraphics guiGraphics, int index, int top, int left, int width, int height, int mouseX, int mouseY, boolean hovered, float partialTick) {
+        public void render(GuiGraphics guiGraphics, int index, int top, int left, int width, int height,
+                           int mouseX, int mouseY, boolean isHovered, boolean isSelected, float partialTick) {
             var font = parent.getMinecraft().font;
             ItemStack stack = entry.getItemStack();
             String name = entry.getName();
 
-            if (hovered) {
+            if (isHovered) {
                 guiGraphics.fill(left, top, left + width, top + height, 0x44FFFFFF);
             }
 
@@ -98,10 +109,10 @@ public class ScrollingSeedList extends BaseScrollingList<MainSettingScreen.ItemE
             disablePlantButton.render(guiGraphics, mouseX, mouseY, partialTick);
         }
 
-//        @Override
-//        public boolean mouseClicked(double mouseX, double mouseY, int button) {
-//            return disablePlantButton.mouseClicked(mouseX, mouseY, button);
-//        }
+        @Override
+        public boolean mouseClicked(double mouseX, double mouseY, int button) {
+            return disablePlantButton.mouseClicked(mouseX, mouseY, button);
+        }
 
         @Override
         public @NotNull Component getNarration() {

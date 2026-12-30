@@ -1,6 +1,6 @@
 package net.fernyam.chaosmania.gui.custom.screen;
 
-import net.fernyam.chaosmania.data.settings.SettingsManager;
+import net.fernyam.chaosmania.data.settings.ClientSettingsManager;
 import net.fernyam.chaosmania.gui.custom.base.BaseSelectionScreen;
 import net.fernyam.chaosmania.gui.custom.MainSettingScreen;
 import net.fernyam.chaosmania.gui.PlayerInfoData;
@@ -103,31 +103,31 @@ public class AllItemScreen extends BaseSelectionScreen<Item> {
 
     @Override
     protected void addElementToPlayer(Item item) {
-        var settings = SettingsManager.getItemSettings(player.getUuid());
+        var settings = ClientSettingsManager.getItemSettings(player.getUuid());
         if (settings != null) {
             String id = getElementId(item);
             if (!settings.isItemExists(id)) {
                 settings.addItem(id);
-                SettingsManager.saveItemSettings(player.getUuid());
+                ClientSettingsManager.saveItemSettings(player.getUuid());
             }
         }
     }
 
     @Override
     protected void removeElementFromPlayer(Item item) {
-        var settings = SettingsManager.getItemSettings(player.getUuid());
+        var settings = ClientSettingsManager.getItemSettings(player.getUuid());
         if (settings != null) {
             String id = getElementId(item);
             if (settings.isItemExists(id)) {
                 settings.removeItem(id);
-                SettingsManager.saveItemSettings(player.getUuid());
+                ClientSettingsManager.saveItemSettings(player.getUuid());
             }
         }
     }
 
     @Override
     protected boolean isElementInPlayerSettings(Item item) {
-        var settings = SettingsManager.getItemSettings(player.getUuid());
+        var settings = ClientSettingsManager.getItemSettings(player.getUuid());
         return settings != null && settings.isItemExists(getElementId(item));
     }
 
